@@ -65,9 +65,43 @@ $$('.service').forEach(link=>link.addEventListener('click',e=>{
   if(!svc.showModal||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
   e.preventDefault();
   $('#svc-name').textContent=link.querySelector('h3').textContent;
-  $('#svc-info').textContent=link.querySelector('p').textContent+(link.href.endsWith('at-home-visits')?' Select Concierge plans include visits at home. Ask about your ZIP code before enrolling.':'');
-  $('#svc-link').href=link.href;
+  $('#svc-info').textContent=link.querySelector('p').textContent+($('#svc-name').textContent==='Home visits'?' Select Concierge plans include visits at home. Ask about your ZIP code before enrolling.':'');
   svc.showModal();
 }));
 $('.close').onclick=()=>svc.close();
 svc.addEventListener('click', e=>{if(e.target===svc){const box=svc.getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)svc.close()}});
+const demo = $('#preview');
+const officeChoice = $('#demo-office');
+const visitChoice = $('#demo-type');
+function showChoice(){
+  $('#demo-book .summary').textContent=officeChoice.value+' · '+visitChoice.value+'. A live scheduler would show available times here. No information is submitted.';
+}
+officeChoice.onchange=visitChoice.onchange=showChoice;
+const titles={book:'Book a visit',call:'Call the office',insurance:'Insurance plans',concierge:'Payment options'};
+$$('[data-preview]').forEach(button=>button.onclick=e=>{
+  e.preventDefault();
+  const mode=button.dataset.preview;
+  if(svc.open)svc.close();
+  if(!demo.showModal)return;
+  $$('#preview > div[id]').forEach(box=>box.hidden=box.id!=='demo-'+mode);
+  if(mode==='book'){
+    const office=['glendale','burbank','la-canada'].indexOf(button.dataset.office);
+    if(office>=0)officeChoice.selectedIndex=office;
+    showChoice();
+  }
+  if(mode==='provider'){
+    $('#preview-name').textContent=button.querySelector('h3').textContent+', '+button.querySelector('span').textContent;
+    const headshot=button.querySelector('img').cloneNode();
+    headshot.loading='eager';
+    const copy=document.createElement('p');
+    copy.textContent='Internal medicine and primary care. Ask which office this physician is seeing patients in and whether they are accepting new patients on your plan.';
+    $('#demo-provider').replaceChildren(headshot,copy);
+  }else $('#preview-name').textContent=titles[mode];
+  demo.showModal();
+});
+$$('#preview button').forEach(b=>b.onclick=()=>demo.close());
+demo.addEventListener('click', e=>{
+  const box=demo.getBoundingClientRect();
+  if(e.target===demo&&(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom))demo.close();
+});
+$$('#svc .office-link').forEach(el=>el.onclick=()=>svc.close());

@@ -220,4 +220,11 @@ footer .caption{border-top:1px solid var(--line);margin-top:35px;padding-top:20p
  .navrow .btn svg{display:none}.intro h2{font-size:20px}
 }
 @media(max-width:350px){.intro .btn{width:100%}.intro .rating{font-size:13px}}
+#preview label{display:block;font-weight:600;color:var(--navy);margin-top:14px}
+#preview select{display:block;border:1px solid #b4bfda;border-radius:8px;width:100%;font:400 18px var(--body);padding:10px;color:var(--navy);margin-top:4px;background:#fff}
+#preview .summary{padding:14px;border-radius:9px;background:var(--mist);font-size:17px}
+#preview .close-demo{margin-top:9px}
+#demo-provider img{float:left;width:112px;height:127px;object-fit:cover;object-position:top;margin:14px 20px 14px 0;border-radius:12px}
+#demo-provider:after{content:"";display:block;clear:both}
+.voices>span{font-size:17px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
